@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Power Cost of the AI Race | Aldi Zulkarnaen Alamsyah</title>
+<meta name="description" content="Final project: where should the next AI data center be built so it emits less? EDA, insights and a Tableau dashboard on Epoch AI and Ember data.">
+<meta property="og:title" content="The Power Cost of the AI Race | Aldi Zulkarnaen Alamsyah">
+<meta property="og:description" content="Final project: where should the next AI data center be built so it emits less? EDA, insights and a Tableau dashboard on Epoch AI and Ember data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>AZ</i>Aldi Zulkarnaen</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#journey">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="btn sm solid" href="../assets/Aldi-Zulkarnaen-Alamsyah-CV.pdf">Download CV</a>
+  </div>
+</header>
+<main>
+<section class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>The Power Cost of the AI Race</h1>
+    <p class="lead">AI data centers are being built faster than power grids can clean up. Our team asked where, and to what efficiency standard, the next ones should be built so their emissions fall by about 20%.</p>
+    <div class="cs-acts"><a class="btn sm solid" href="https://public.tableau.com/app/profile/aldi.zulkarnaen/viz/ThePowerCostoftheAIRace/DASHBOARD">Open the Tableau dashboard</a><a class="btn sm" href="https://github.com/AldiZA/the-power-cost-of-the-ai-race">View on GitHub</a><a class="btn sm" href="#aidc">Explore the data</a></div>
+    <dl class="meta"><div><dt>My role</dt><dd>Analyst: EDA, insights, recommendations, Tableau dashboard</dd></div><div><dt>Team</dt><dd>Zhafran Septama (data engineer), Aisyah Sabrina Amalia (database &amp; docs), me</dd></div><div><dt>Data</dt><dd>Epoch AI Data Centers, Ember yearly and US electricity data</dd></div><div><dt>Program</dt><dd>Hacktiv8 CODA, final project</dd></div></dl>
+  </div>
+</section>
+<section class="cs-band" aria-label="Key numbers"><div class="wrap"><div><strong>15,122 MW</strong><span>IT capacity of tracked AI data centers, up from 48 MW at the end of 2021</span></div><div><strong>52.2 Mt</strong><span>estimated CO2e per year in 2026, more than double 2025</span></div><div><strong>25×</strong><span>more emissions for the same site on a coal-heavy grid than on a clean one</span></div><div><strong>14.9%</strong><span>of Tennessee's electricity used by AI data centers, against 2.2% for the US</span></div></div></section>
+<section class="sec" style="padding:clamp(40px,6vw,72px) 0 0" aria-label="Interactive dashboard">
+<div class="wrap">
+<div class="ax" id="aidc">
+  <h2>Explore the data</h2>
+  <p>The same numbers behind our Tableau dashboard, built so you can poke at them here. Hover over bars and bubbles for details.</p>
+  <div class="ax-tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" aria-controls="ax-p1">Growth</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="ax-p2">Sites</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="ax-p3">Grid load</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="ax-p4">Build a site</button>
+  </div>
+
+  <div class="ax-pane" id="ax-p1" role="tabpanel">
+    <div>
+      <div class="ax-seg" role="group" aria-label="Metric">
+        <button type="button" data-k="it" aria-pressed="true">IT capacity</button>
+        <button type="button" data-k="twh" aria-pressed="false">Electricity</button>
+        <button type="button" data-k="mt" aria-pressed="false">Emissions</button>
+        <button type="button" data-k="h" aria-pressed="false">Compute</button>
+      </div>
+      <svg id="ax-growth" viewBox="0 0 640 300" role="img" aria-label="Bar chart by year, 2021 to 2026"></svg>
+    </div>
+    <div class="ax-side" aria-live="polite"><strong id="ax-growth-k"></strong><p id="ax-growth-s"></p><p>The dataset tracks sites that are large today, so early years are understated.</p></div>
+  </div>
+
+  <div class="ax-pane" id="ax-p2" role="tabpanel" hidden>
+    <div>
+      <div class="ax-seg" role="group" aria-label="Show sites">
+        <button type="button" data-k="all" aria-pressed="true">All 76 sites</button>
+        <button type="button" data-k="us" aria-pressed="false">United States</button>
+        <button type="button" data-k="row" aria-pressed="false">Rest of world</button>
+      </div>
+      <svg id="ax-sites" viewBox="0 0 640 330" role="img" aria-label="Bubble chart of grid carbon intensity against emissions per MW for each data center"></svg>
+      <div class="ax-key"><span><i style="background:#4d63ff"></i>United States</span><span><i style="background:var(--sun)"></i>Rest of world</span><span>Bubble size: total power (MW)</span></div>
+    </div>
+    <div class="ax-side"><strong>25&times;</strong><p>The gap in yearly emissions per MW between the cleanest site (Nscale Keflavik, Iceland, about 170 t) and the dirtiest (Oracle Batam, Indonesia, about 4,300 t).</p><p>Per MW drawn, emissions depend only on the grid, so the bubbles sit on one line. Cooling efficiency (PUE) changes how many MW a site draws, but it barely varies (median 1.30). Where a site plugs in matters more than how it is cooled.</p></div>
+  </div>
+
+  <div class="ax-pane" id="ax-p3" role="tabpanel" hidden>
+    <div>
+      <div class="ax-seg" role="group" aria-label="Region level">
+        <button type="button" data-k="state" aria-pressed="true">US states</button>
+        <button type="button" data-k="country" aria-pressed="false">Countries</button>
+      </div>
+      <ul class="ax-list" id="ax-load"></ul>
+    </div>
+    <div class="ax-side"><strong>14.9%</strong><p>of Tennessee's electricity goes to AI data centers, against 2.2% for the US as a whole. National averages hide where the grid is under pressure.</p></div>
+  </div>
+
+  <div class="ax-pane" id="ax-p4" role="tabpanel" hidden>
+    <div class="ax-form">
+      <label>Location<select id="ax-loc"></select></label>
+      <label><span>IT capacity <b id="ax-it-v"></b></span><input id="ax-it" type="range" min="10" max="1000" step="10" value="100"></label>
+      <label><span>PUE (cooling efficiency) <b id="ax-pue-v"></b></span><input id="ax-pue" type="range" min="1.08" max="1.50" step="0.01" value="1.30"></label>
+    </div>
+    <div class="ax-out" aria-live="polite">
+      <dl><div><dt>Electricity a year</dt><dd id="ax-twh"></dd></div><div><dt>Estimated emissions a year</dt><dd id="ax-t"></dd></div></dl>
+      <p id="ax-cmp"></p>
+    </div>
+  </div>
+  <p class="ax-src">Data: Epoch AI Data Centers and Ember electricity data, processed in our team's PostgreSQL warehouse. Estimates assume 70% utilisation and average grid intensity (2025), not company clean energy contracts.</p>
+  <div class="ax-tip" hidden></div>
+</div>
+</div>
+</section>
+<article class="cs"><div class="wrap">
+
+<section>
+  <h2>The question</h2>
+  <p>Energy policymakers, data center operators and investors all want to know the same thing: if AI keeps growing this fast, where can new capacity go without overloading local grids or burning more coal? We framed five key questions, from how fast capacity is growing to which countries are the best and worst places to build.</p>
+  <p>The data engineer built the pipeline (PySpark, Great Expectations, Airflow) and the database lead designed a galaxy schema in PostgreSQL. My job started once the data was in the warehouse: explore it, answer the questions and turn the answers into a dashboard stakeholders could use.</p>
+  <figure><img src="../assets/img/ai-erd.png" alt="Entity relationship diagram with three fact tables and four dimension tables" loading="lazy"><figcaption>The galaxy schema my teammates built: three fact tables (infrastructure, country grid, US state grid) sharing four dimensions.</figcaption></figure>
+</section>
+
+<section>
+  <h2>How capacity and emissions grew</h2>
+  <div class="chart">
+    <h3>Estimated emissions doubled in a single year</h3>
+    <p class="sub">Annual CO2e of tracked AI data centers, million tonnes (70% utilisation, 2025 grid intensity)</p>
+    <ul class="bars"><li><span>2021</span><span class="t"><b class="" style="width:0.8%"></b></span><span class="v">0.1 Mt</span></li><li><span>2022</span><span class="t"><b class="" style="width:0.8%"></b></span><span class="v">0.2 Mt</span></li><li><span>2023</span><span class="t"><b class="" style="width:2.2%"></b></span><span class="v">1.2 Mt</span></li><li><span>2024</span><span class="t"><b class="" style="width:12.1%"></b></span><span class="v">6.3 Mt</span></li><li><span>2025</span><span class="t"><b class="" style="width:43.7%"></b></span><span class="v">22.8 Mt</span></li><li><span>2026</span><span class="t"><b class="hi" style="width:100.0%"></b></span><span class="v">52.2 Mt</span></li></ul>
+  </div>
+  <p style="margin-top:20px">IT capacity rose from 48 MW to 15,122 MW and compute from about 0.01 million to 15.77 million H100-equivalents. Google (3,179 MW), Meta (2,335 MW) and Amazon (1,870 MW) together hold 48.8% of capacity, and another 1,869 MW has no known owner, so big tech's real share is likely higher. The dataset only tracks sites that are large today, so the early years are understated.</p>
+</section>
+
+<section>
+  <h2>Location matters more than the building</h2>
+  <p>Almost every site has a power usage effectiveness (PUE) between 1.2 and 1.4, with a median of 1.30. Better cooling alone can't cut emissions much. What really separates sites is the grid they plug into: from about 170 tCO2e per MW a year in Iceland to 4,300 in Batam.</p>
+  <div class="chart">
+    <h3>Grid carbon intensity where the data centers sit</h3>
+    <p class="sub">gCO2e per kWh in 2025, by country (Ember)</p>
+    <ul class="bars"><li><span>Iceland</span><span class="t"><b class="" style="width:3.9%"></b></span><span class="v">28</span></li><li><span>Norway</span><span class="t"><b class="" style="width:4.0%"></b></span><span class="v">28</span></li><li><span>Finland</span><span class="t"><b class="" style="width:8.3%"></b></span><span class="v">59</span></li><li><span>Portugal</span><span class="t"><b class="" style="width:18.1%"></b></span><span class="v">128</span></li><li><span>United Kingdom</span><span class="t"><b class="" style="width:30.9%"></b></span><span class="v">218</span></li><li><span>United States</span><span class="t"><b class="" style="width:59.2%"></b></span><span class="v">418</span></li><li><span>Australia</span><span class="t"><b class="" style="width:73.4%"></b></span><span class="v">518</span></li><li><span>China</span><span class="t"><b class="" style="width:74.9%"></b></span><span class="v">528</span></li><li><span>Malaysia</span><span class="t"><b class="" style="width:85.9%"></b></span><span class="v">606</span></li><li><span>Indonesia</span><span class="t"><b class="hi" style="width:100.0%"></b></span><span class="v">705</span></li></ul>
+  </div>
+  <h3>Local grids carry the load, not national averages</h3>
+  <p>Nationally, AI data centers use 2.2% of US electricity. In Tennessee it is 14.9%, in Nebraska 13.0% and in Indiana 8.3%: in some states, roughly one in seven units of power generated goes to AI. Outside the US, Malaysia has the highest share at 5.0%.</p>
+  <div class="chart">
+    <h3>Share of local generation used by AI data centers</h3>
+    <p class="sub">Top US states compared with the US as a whole</p>
+    <ul class="bars"><li><span>Tennessee</span><span class="t"><b class="" style="width:100.0%"></b></span><span class="v">14.9%</span></li><li><span>Nebraska</span><span class="t"><b class="" style="width:87.2%"></b></span><span class="v">13.0%</span></li><li><span>Indiana</span><span class="t"><b class="" style="width:55.5%"></b></span><span class="v">8.3%</span></li><li><span>Virginia</span><span class="t"><b class="" style="width:53.8%"></b></span><span class="v">8.0%</span></li><li><span>Ohio</span><span class="t"><b class="" style="width:50.3%"></b></span><span class="v">7.5%</span></li><li><span>United States</span><span class="t"><b class="hi" style="width:14.8%"></b></span><span class="v">2.2%</span></li></ul>
+  </div>
+</section>
+
+<section>
+  <h2>What we recommended</h2>
+  <ol class="steps">
+    <li><b>Build on clean, uncrowded grids</b>Norway, Iceland, Finland and Portugal have the lowest carbon intensity. Australia, China, Malaysia and Indonesia are the least suitable right now.</li>
+    <li><b>Check the local grid, not the national average</b>A country-level share can hide a state where AI already takes one seventh of the power.</li>
+    <li><b>Hold new sites to the best PUE in the data (1.20)</b>Together with grid choice, this is the most direct route to the roughly 20% cut in emissions per MW we set as the goal.</li>
+  </ol>
+  <div class="note">
+    <p><b>Limitations.</b> 77 of the 96 sites are in the US. Capacity and PUE are Epoch AI estimates, utilisation is assumed at 70%, and emissions use average grid intensity rather than each company's clean energy contracts.</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a href="../index.html#projects"><span>Back to</span>All projects</a>
+  <a href="bank-marketing.html" style="text-align:right"><span>Next project</span>Bank Marketing Campaign Analysis</a>
+</nav>
+</div></article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Aldi Zulkarnaen Alamsyah</span>
+    <span><a href="mailto:azulkarnaen4@gmail.com">azulkarnaen4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/aldi-zulkarnaen/">LinkedIn</a> &nbsp; <a href="https://github.com/AldiZA">GitHub</a></span>
+  </div>
+</footer>
+<script src="../assets/aidc-dashboard.js"></script>
+</body>
+</html>

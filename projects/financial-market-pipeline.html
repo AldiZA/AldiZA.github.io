@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Market Data Pipeline | Aldi Zulkarnaen Alamsyah</title>
+<meta name="description" content="An ETL pipeline that scrapes the 100 most active US stocks from Yahoo Finance, cleans them with pandas and loads them into PostgreSQL.">
+<meta property="og:title" content="Financial Market Data Pipeline | Aldi Zulkarnaen Alamsyah">
+<meta property="og:description" content="An ETL pipeline that scrapes the 100 most active US stocks from Yahoo Finance, cleans them with pandas and loads them into PostgreSQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>AZ</i>Aldi Zulkarnaen</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#journey">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="btn sm solid" href="../assets/Aldi-Zulkarnaen-Alamsyah-CV.pdf">Download CV</a>
+  </div>
+</header>
+<main>
+<section class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Financial Market Data Pipeline</h1>
+    <p class="lead">Scraped numbers are written for people, not for analysis. This pipeline pulls the 100 most active US stocks from Yahoo Finance, turns text like "151.251M" into real numbers, and loads them into a PostgreSQL table.</p>
+    <div class="cs-acts"><a class="btn sm solid" href="https://github.com/AldiZA/financial-market-data-pipeline">View on GitHub</a></div>
+    <dl class="meta"><div><dt>My role</dt><dd>Solo project</dd></div><div><dt>Source</dt><dd>Yahoo Finance Most Active page</dd></div><div><dt>Snapshot</dt><dd>September 2026</dd></div><div><dt>Program</dt><dd>Hacktiv8 CODA, Milestone 1</dd></div></dl>
+  </div>
+</section>
+<section class="cs-band" aria-label="Key numbers"><div class="wrap"><div><strong>100</strong><span>stocks scraped with Selenium and BeautifulSoup</span></div><div><strong>4</strong><span>text columns converted to clean numbers</span></div><div><strong>66 / 34</strong><span>stocks up versus down when the snapshot was taken</span></div><div><strong>$5.54T</strong><span>largest market cap (NVIDIA)</span></div></div></section>
+<article class="cs"><div class="wrap">
+
+<section>
+  <h2>Extract</h2>
+  <p>Selenium opens the Most Active page with 100 rows, scrolls and waits for the JavaScript table to render. BeautifulSoup then pulls six fields per stock: symbol, company name, price, change percent, volume and market cap. Every value arrives as text.</p>
+</section>
+
+<section>
+  <h2>Transform</h2>
+  <p>Each numeric column needed its own fix. A small function, <code>convert_suffix()</code>, turns M, B and T suffixes into full numbers.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Column</th><th>Raw value</th><th>Clean value</th><th>How</th></tr></thead><tbody><tr><td data-l="Column">Price</td><td data-l="Raw value">"1,087.73"</td><td data-l="Clean value">1087.73</td><td data-l="How">Remove thousands separator, cast to float</td></tr><tr><td data-l="Column">Change %</td><td data-l="Raw value">"+8.42%"</td><td data-l="Clean value">8.42</td><td data-l="How">Remove + and %, cast to float</td></tr><tr><td data-l="Column">Volume</td><td data-l="Raw value">"151.251M"</td><td data-l="Clean value">151251000</td><td data-l="How">convert_suffix()</td></tr><tr><td data-l="Column">Market cap</td><td data-l="Raw value">"5.542T"</td><td data-l="Clean value">5542000000000</td><td data-l="How">convert_suffix()</td></tr></tbody></table></div>
+  <p>After cleaning, all four columns are float64 with 100 non-null rows.</p>
+</section>
+
+<section>
+  <h2>Load</h2>
+  <p><code>load_to_postgresql.sql</code> creates the <code>most_active_stocks</code> table with <code>symbol</code> as the primary key and loads the clean CSV with PostgreSQL's <code>COPY</code>.</p>
+  <h3>What the snapshot showed</h3>
+  <ul>
+    <li>Most traded: Grab Holdings (GRAB), 151.3M shares, almost twice the next stock (Nokia, 83.9M).</li>
+    <li>Biggest gainer: Viking Therapeutics (VKTX), +32.20%. Biggest loser: Cisco Systems (CSCO), -5.26%.</li>
+    <li>Prices ranged from $2.10 to $1,087.73, with a median of $17.95.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What I'd improve</h2>
+  <ul>
+    <li><b>One snapshot only.</b> Scheduling it with Airflow would build a daily history that shows trends.</li>
+    <li><b>Columns picked by position.</b> Selecting cells by their data-testid would survive layout changes.</li>
+    <li><b>Missing values become 0.</b> Keeping them as NULL would be more honest.</li>
+    <li><b>Data types.</b> BIGINT for volume and NUMERIC for market cap would store large numbers exactly.</li>
+  </ul>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a href="../index.html#projects"><span>Back to</span>All projects</a>
+  <a href="ai-power-cost.html" style="text-align:right"><span>Next project</span>The Power Cost of the AI Race</a>
+</nav>
+</div></article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Aldi Zulkarnaen Alamsyah</span>
+    <span><a href="mailto:azulkarnaen4@gmail.com">azulkarnaen4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/aldi-zulkarnaen/">LinkedIn</a> &nbsp; <a href="https://github.com/AldiZA">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aldi Zulkarnaen Alamsyah | People Analytics &amp; Data Analyst</title>
+<meta name="description" content="Aldi Zulkarnaen Alamsyah, people analytics and data analyst in Surabaya with an industrial and organizational psychology degree. Python, SQL, Tableau.">
+<meta property="og:title" content="Aldi Zulkarnaen Alamsyah | People Analytics &amp; Data Analyst">
+<meta property="og:description" content="I turn people data into hiring and retention decisions. Psychology graduate, Hacktiv8 data analytics, based in Surabaya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---------- hero ---------- */
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,80px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,56px);align-items:start}
+.badge{display:inline-flex;align-items:center;gap:14px;padding:8px 18px 8px 8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:28px}
+.badge img{width:64px;height:64px;border-radius:11px;object-fit:cover;object-position:50% 14%;background:var(--photo)}
+.badge b{display:block;font-family:var(--display);font-size:17px;line-height:1.2}
+.badge span{font-size:14px;color:var(--soft)}
+.hero h1{font-size:clamp(40px,5.6vw,72px);max-width:12ch;margin-bottom:24px}
+.hero .lead{margin-bottom:18px}
+.status{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:0 0 26px}
+.status::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 4px color-mix(in srgb,#18b26b 22%,transparent)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* the console: the one loud element on the page */
+.console{background:var(--console);border:1px solid light-dark(transparent,#2a3670);color:var(--console-ink);border-radius:22px;padding:clamp(18px,2.4vw,28px);display:grid;gap:14px}
+.console .bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:#9aa6d1;padding:0 2px}
+.console .bar b{color:var(--console-ink);font-family:var(--display);font-weight:600;font-size:15px}
+.panel{background:#16204a;border:1px solid #26326a;border-radius:16px;padding:clamp(16px,2vw,22px)}
+.panel h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:6px;color:#fff}
+.panel .sub{font-size:14px;color:#aab4dc;margin:0 0 16px;max-width:52ch}
+.dims{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dims button,.chips button{font:600 13.5px var(--text);border-radius:999px;cursor:pointer;min-height:34px;padding:0 13px}
+.dims button{background:transparent;color:#c4cbea;border:1px solid #34407a}
+.dims button[aria-pressed=true]{background:#fff;color:var(--console);border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips:empty{display:none}
+.chips button{background:#222d62;color:#e4e8fb;border:1px solid transparent}
+.chips button[aria-pressed=true]{background:var(--sun);color:#1a1300}
+.dims button:focus-visible,.chips button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--dot);transition:background .25s ease,transform .25s ease;transition-delay:calc(var(--n)*6ms)}
+.dots i.on{background:var(--sun);transform:scale(1.06)}
+.big{text-align:right;min-width:7.2ch}
+.big strong{display:block;font:800 clamp(44px,5vw,64px)/.95 var(--display);letter-spacing:-.03em;color:var(--sun);font-variant-numeric:tabular-nums}
+.big span{display:block;font-size:13.5px;color:#aab4dc;margin-top:6px;max-width:16ch;margin-left:auto}
+.insight{margin:16px 0 0;padding-top:14px;border-top:1px solid #2a3670;font-size:15px;color:#dfe4fa;min-height:3.2em}
+.panel a.more{display:inline-block;margin-top:10px;font-weight:600;font-size:14.5px;color:#fff;text-underline-offset:3px}
+.panel a.more:hover{color:var(--sun)}
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.soonp h2{font-size:22px}
+.soonp .state{display:inline-block;font-size:12.5px;font-weight:600;color:var(--sun);border:1px solid color-mix(in srgb,var(--sun) 50%,transparent);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.soonp p{font-size:14.5px;color:#cdd3ef;margin:0 0 12px}
+.ghost{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:180px;margin:4px 0 12px}
+.ghost i{aspect-ratio:1;border-radius:50%;border:1.5px dashed #4a5592}
+.soonp details{font-size:14px;color:#cdd3ef}
+.soonp summary{cursor:pointer;font-weight:600;color:#fff}
+.soonp details p{margin:8px 0 0}
+.me{display:grid;gap:10px;align-content:start}
+.me div{background:#16204a;border:1px solid #26326a;border-radius:14px;padding:14px 16px}
+.me strong{display:block;font:700 26px/1 var(--display);color:#fff;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.me span{font-size:13.5px;color:#aab4dc;line-height:1.4;display:block}
+@media(max-width:980px){.hero .grid{grid-template-columns:1fr}.hero h1{max-width:16ch}}
+@media(max-width:560px){.duo{grid-template-columns:1fr}.readout{grid-template-columns:1fr}.big{text-align:left}.big span{margin-left:0}.dots{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:260px}}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(64px,9vw,112px) 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:36px}
+.sec-head p{max-width:48ch;color:var(--soft);margin:0}
+.group{font-family:var(--display);font-size:20px;font-weight:600;margin:44px 0 6px;color:var(--soft)}
+.group:first-of-type{margin-top:0}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,44px);margin:14px 0 8px}
+.feat .kicker{font-weight:600;color:var(--blue);margin:0 0 10px}
+.feat h3{font-size:clamp(26px,2.8vw,34px);margin-bottom:14px}
+.feat ul.facts{padding-left:1.1em;margin:0 0 20px}
+.feat ul.facts li{margin-bottom:6px}
+.cols{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,14px);height:240px;padding:0;margin:0;list-style:none;border-bottom:2px solid var(--ink)}
+.cols li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.cols li b{width:100%;background:var(--blue);border-radius:6px 6px 0 0;min-height:3px}
+.cols li:last-child b{background:var(--sun)}
+.yr{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:13px;color:var(--soft)}
+.chart-t{font-family:var(--display);font-weight:600;font-size:18px;margin:0 0 4px;line-height:1.25}
+.chart-n{font-size:13px;color:var(--soft);margin:12px 0 0}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+.plist{display:grid;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:clamp(16px,3vw,36px);align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.prow .pic{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.prow .pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.prow h3{margin-bottom:6px}
+.prow p{color:var(--soft);margin:0 0 12px;max-width:62ch}
+.prow .go{font-weight:600;white-space:nowrap;color:var(--blue)}
+a.prow:hover h3{color:var(--blue)}
+.prow.soon .pic{display:grid;place-items:center;background:var(--console)}
+.prow.soon .go{color:var(--soft);font-weight:500}
+.soon-dots{display:grid;grid-template-columns:repeat(10,10px);gap:5px}
+.soon-dots i{width:10px;height:10px;border-radius:50%;border:1.5px dashed #5864a0}
+.soon-dots i.on{border:0;background:var(--sun)}
+.raw{display:grid;grid-template-columns:1fr 1fr;height:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.raw div{padding:10px;line-height:1.7}
+.raw div:first-child{background:#fff3f0;color:#8a2b17}
+.raw div:last-child{background:#effaf3;color:#11643a}
+@media(max-width:760px){.prow{grid-template-columns:1fr}.prow .go{display:none}}
+
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about h2{margin-bottom:22px}
+.skills{margin:0;display:grid}
+.skills div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.skills div:first-child{padding-top:0}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--soft)}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}.skills div{grid-template-columns:1fr;gap:2px}}
+
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.tl>li{position:relative;padding:0 0 38px 30px;display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 28px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.tl .when{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:500;font-size:15px}
+.tl h3{font-size:21px;margin-bottom:2px}
+.tl .org{font-weight:500;margin:0 0 8px}
+.tl ul{margin:0;padding-left:1.1em;color:var(--soft)}
+.tl ul li{margin-bottom:4px}
+@media(max-width:700px){.tl>li{grid-template-columns:1fr}}
+
+.contact{background:var(--console);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:18px;max-width:14ch}
+.contact p{color:#c9d0ee;max-width:50ch;font-size:18px}
+.contact .btn{border-color:#fff;color:#fff;margin-top:10px}
+.contact .btn:hover{background:var(--sun);border-color:var(--sun);color:#1a1300}
+.links{list-style:none;margin:0;padding:0}
+.links li{border-bottom:1px solid #2d3a74}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;text-decoration:none;font-weight:500}
+.links a span:last-child{color:#c9d0ee;overflow-wrap:anywhere;text-align:right}
+.links a:hover span:first-child{color:var(--sun)}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.dots i{transition:none}}
+
+/* proof strip */
+.proof{border-block:1px solid var(--line);background:var(--surface)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof div{padding:28px 22px 28px 0}
+.proof div+div{padding-left:22px;border-left:1px solid var(--line)}
+.proof strong{display:block;font:800 clamp(30px,3.4vw,42px)/1 var(--display);letter-spacing:-.02em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.proof span{font-size:14.5px;color:var(--soft);line-height:1.45;display:block;max-width:26ch}
+@media(max-width:900px){.proof .wrap{grid-template-columns:1fr 1fr}.proof div,.proof div+div{padding:20px 12px 20px 0;border-left:0;border-bottom:1px solid var(--line)}}
+/* what I can help with */
+.help-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.help-list li{border-top:3px solid var(--ink);padding-top:18px}
+.help-list li:first-child{border-top-color:var(--sun)}
+.help-list h3{font-size:21px;margin-bottom:10px}
+.help-list p{color:var(--soft);margin:0;font-size:15.5px}
+@media(max-width:980px){.help-list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.help-list{grid-template-columns:1fr}}
+/* project links */
+.prow .links-row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-weight:600;font-size:14.5px}
+.prow .links-row a{color:var(--blue);text-underline-offset:3px}
+.prow h3 a,.prow .pic{text-decoration:none;color:inherit}
+.prow h3 a:hover{color:var(--blue)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>AZ</i>Aldi Zulkarnaen</a>
+    <nav aria-label="Sections">
+      <a href="#help">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#journey">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn sm solid" href="assets/Aldi-Zulkarnaen-Alamsyah-CV.pdf">Download CV</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="badge">
+        <img src="assets/img/aldi.jpg" alt="Portrait of Aldi Zulkarnaen Alamsyah" width="64" height="64">
+        <div><b>Aldi Zulkarnaen Alamsyah</b><span>People analytics and data, Surabaya</span></div>
+      </div>
+      <h1>I turn people data into hiring and retention decisions.</h1>
+      <p class="lead">I studied industrial and organizational psychology at Universitas Airlangga and data analytics at Hacktiv8. I look at why people say yes, stay or leave, and I back the answer with Python, SQL and Tableau.</p>
+      <p class="status">Open to people analytics, HR and data analyst roles, remote or on-site in Surabaya.</p>
+      <div class="acts">
+        <a class="btn solid" href="#projects">See the projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/aldi-zulkarnaen/">Connect on LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="console" aria-label="Interactive dashboard built from my project data">
+      <div class="bar"><b>People dashboard</b><span>Real data from my projects</span></div>
+
+      <article class="panel">
+        <h2>Who says yes?</h2>
+        <p class="sub">41,176 bank telemarketing calls from my Bank Marketing project. Pick a group to see how many of every 100 people opened a deposit.</p>
+        <div class="dims" role="group" aria-label="Group by">
+          <button type="button" data-dim="all" aria-pressed="true">Everyone</button>
+          <button type="button" data-dim="age" aria-pressed="false">Age</button>
+          <button type="button" data-dim="job" aria-pressed="false">Job</button>
+          <button type="button" data-dim="channel" aria-pressed="false">Phone</button>
+          <button type="button" data-dim="calls" aria-pressed="false">Call number</button>
+        </div>
+        <div class="chips" role="group" aria-label="Customer group" id="chips"></div>
+        <div class="readout">
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <div class="big" aria-live="polite"><strong id="pct">11.3%</strong><span id="lbl">of everyone called said yes</span></div>
+        </div>
+        <p class="insight" id="note">About 1 in 9 people said yes. Agents spent most of their calls on the people least likely to.</p>
+        <a class="more" href="projects/bank-marketing.html">Read how I found this</a>
+      </article>
+
+      <div class="duo">
+        <article class="panel soonp">
+          <span class="state">In progress</span>
+          <h2>Attrition risk</h2>
+          <p>Which employees are likely to leave, and what should HR fix first?</p>
+          <div class="ghost" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <details>
+            <summary>Why this project?</summary>
+            <p>Leaving a job is a behavioural decision, the same kind of question I studied in psychology. The project uses a public HR attrition dataset from Kaggle and ends with a Tableau dashboard and a short list of actions for HR. Results will appear here when it is done.</p>
+          </details>
+        </article>
+        <div class="me">
+          <div><strong>86.81%</strong><span>final score, Hacktiv8 data analytics (A)</span></div>
+          <div><strong>2.5 yrs</strong><span>at WOM Finance, leading the regional creative team and working with Human Capital</span></div>
+          <div><strong>Since 2019</strong><span>hosting events as an MC, so I'm used to explaining things to a room</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Results from my work">
+  <div class="wrap">
+    <div><strong>100,000+</strong><span>vehicle ownership documents (BPKB) managed at WOM Finance</span></div>
+    <div><strong>+50%</strong><span>Instagram followers for WOM Finance East Java, Bali and Nusa Tenggara</span></div>
+    <div><strong>280K+</strong><span>views in 30 days for Amore Archives, guided by engagement data</span></div>
+    <div><strong>1st place</strong><span>national jingle competition at WOM Finance, 2026</span></div>
+  </div>
+</section>
+
+<section class="sec help" id="help">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What I can help with</h2>
+      <p>The kind of questions I like to be handed, and what you get back.</p>
+    </div>
+    <ul class="help-list">
+      <li><h3>Hiring funnel reporting</h3><p>Where candidates drop out, how long each stage takes and which sources bring people who stay. Delivered as a dashboard the HR team can update.</p></li>
+      <li><h3>Attrition and engagement</h3><p>Who is likely to leave and why, from survey and HR data, with a short list of actions instead of a pile of charts.</p></li>
+      <li><h3>Assessment data</h3><p>Making sense of psychological test results (DISC, MBTI, IST, CFIT, Kraepelin) for selection and team placement, with the caution the data needs.</p></li>
+      <li><h3>Campaign and content analytics</h3><p>Which posts and campaigns actually move people, from reach, views and saves to conversions, as I did for WOM Finance and Amore Archives.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sec" id="projects" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Each project starts with a question someone in a business would ask and ends with a recommendation or a working pipeline.</p>
+    </div>
+
+    <h3 class="group">People and behaviour</h3>
+    <div class="plist">
+      <div class="prow soon">
+        <div class="pic"><div class="soon-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div>
+          <h3>HR Analytics: Employee Attrition</h3>
+          <p>Who is likely to leave, what drives it, and which few actions HR should take first. Built on a public HR attrition dataset from Kaggle, with a Tableau dashboard and a short demo video.</p>
+          <ul class="tags"><li>Python</li><li>SQL</li><li>Tableau</li><li>People analytics</li></ul>
+        </div>
+        <span class="go">Coming December 2026</span>
+      </div>
+      <div class="prow">
+        <a class="pic" href="projects/bank-marketing.html" tabindex="-1" aria-hidden="true"><img src="assets/img/bank-age.png" alt="Bar chart of term deposit conversion rate by age group" loading="lazy"></a>
+        <div>
+          <h3><a href="projects/bank-marketing.html">Bank Marketing Campaign Analysis</a></h3>
+          <p>Only 1 in 9 customers called by a bank said yes. Using 41,176 calls, I found who converts best, when to stop calling and which channel works, then backed it with hypothesis tests.</p>
+          <ul class="tags"><li>Python</li><li>SciPy</li><li>Hypothesis testing</li><li>Tableau</li></ul>
+          <div class="links-row"><a href="projects/bank-marketing.html">Case study</a><a href="https://github.com/AldiZA/bank-marketing-campaign-analysis">GitHub</a><a href="https://public.tableau.com/app/profile/aldi.zulkarnaen/viz/DashboardBankMarketingCampaign/Visualisasi">Tableau dashboard</a></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="group">Data pipelines and forecasting</h3>
+    <article class="feat">
+      <div>
+        <p class="kicker">Final project, team of three</p>
+        <h3>The Power Cost of the AI Race</h3>
+        <p>Where should the next AI data center be built so it pollutes less? We combined Epoch AI's data center records with Ember's electricity data for 96 sites. I handled the exploratory analysis, the business insights and the Tableau dashboard.</p>
+        <ul class="facts">
+          <li>A data center of the same size can emit up to 25 times more on a coal-heavy grid than on a clean one.</li>
+          <li>AI data centers use 2.2% of US electricity overall, but 14.9% in Tennessee.</li>
+          <li>Building efficiency barely differs (median PUE 1.30), so location matters more than cooling.</li>
+        </ul>
+        <ul class="tags"><li>EDA</li><li>SQL</li><li>Tableau</li><li>PostgreSQL</li><li>Airflow</li></ul>
+        <p style="margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn sm solid" href="projects/ai-power-cost.html">Read the case study</a>
+          <a class="btn sm" href="projects/ai-power-cost.html#aidc">Interactive dashboard</a>
+          <a class="btn sm" href="https://github.com/AldiZA/the-power-cost-of-the-ai-race">GitHub</a>
+        </p>
+      </div>
+      <figure style="margin:0;align-self:center">
+        <p class="chart-t">AI data center capacity grew more than 300-fold in five years</p>
+        <p style="font-size:14px;color:var(--soft);margin:0 0 18px">Total IT power of tracked sites, in megawatts</p>
+        <ul class="cols" id="growth"></ul>
+        <div class="yr" id="growth-yr"></div>
+        <p class="chart-n">Source: Epoch AI Data Centers, 2026 figure as of November. Early years are understated because the dataset only tracks sites that are large today.</p>
+      </figure>
+    </article>
+    <div class="plist">
+      <div class="prow">
+        <a class="pic" href="projects/dataco-airflow.html" tabindex="-1" aria-hidden="true"><img src="assets/img/dataco-dag.jpg" alt="Apache Airflow DAG with extract, transform and load tasks" loading="lazy"></a>
+        <div>
+          <h3><a href="projects/dataco-airflow.html">DataCo Supply Chain ETL with Airflow</a></h3>
+          <p>A weekly pipeline that cleans 180,519 order records with PySpark, loads them into MongoDB Atlas and passes 7 data quality checks tied to business rules.</p>
+          <ul class="tags"><li>PySpark</li><li>Apache Airflow</li><li>MongoDB</li><li>Great Expectations</li></ul>
+          <div class="links-row"><a href="projects/dataco-airflow.html">Case study</a><a href="https://github.com/AldiZA/dataco-supply-chain-etl-airflow">GitHub</a></div>
+        </div>
+      </div>
+      <div class="prow">
+        <a class="pic" href="projects/bbca-arima.html" tabindex="-1" aria-hidden="true"><img src="assets/img/bbca-acf-pacf.png" alt="ACF and PACF plots of BBCA daily price changes" loading="lazy"></a>
+        <div>
+          <h3><a href="projects/bbca-arima.html">BBCA Stock Price Forecast with ARIMA</a></h3>
+          <p>A one-day-ahead forecast of Bank Central Asia's closing price, then an honest look at why it missed the real close by Rp104.</p>
+          <ul class="tags"><li>Python</li><li>statsmodels</li><li>Time series</li></ul>
+          <div class="links-row"><a href="projects/bbca-arima.html">Case study</a><a href="https://github.com/AldiZA/bbca-stock-forecast-arima">GitHub</a></div>
+        </div>
+      </div>
+      <div class="prow">
+        <a class="pic" href="projects/financial-market-pipeline.html" tabindex="-1" aria-hidden="true"><div class="raw" aria-label="Example of raw scraped values next to clean numeric values"><div>"1,087.73"<br>"+8.42%"<br>"151.251M"<br>"5.542T"</div><div>1087.73<br>8.42<br>151251000<br>5542000000000</div></div></a>
+        <div>
+          <h3><a href="projects/financial-market-pipeline.html">Financial Market Data Pipeline</a></h3>
+          <p>Scrapes the 100 most active US stocks from Yahoo Finance, turns text like "151.251M" into real numbers, and loads them into PostgreSQL.</p>
+          <ul class="tags"><li>Selenium</li><li>BeautifulSoup</li><li>pandas</li><li>PostgreSQL</li></ul>
+          <div class="links-row"><a href="projects/financial-market-pipeline.html">Case study</a><a href="https://github.com/AldiZA/financial-market-data-pipeline">GitHub</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Why a psychology graduate works with data</h2>
+      <p>In psychology I learned to ask why people behave the way they do, and how to measure it without fooling myself. At WOM Finance I led a regional creative team, worked with Human Capital on recruitment content, and saw how campaigns either moved people or didn't.</p>
+      <p>People analytics is where those two meet. Hiring, engagement and attrition are behavioural questions, and they deserve the same rigour as sales numbers: find the pattern, check that it is real, and explain it so HR can act on it.</p>
+      <p style="margin:0">Outside work I host events as an MC, which is a good school for presenting findings to a room that didn't ask for a lecture.</p>
+    </div>
+    <dl class="skills">
+      <div><dt>People</dt><dd>Behavioural analysis, psychological test administration (DISC, MBTI, IST, CFIT, Kraepelin), stakeholder communication, public speaking</dd></div>
+      <div><dt>Analysis</dt><dd>Python (pandas, NumPy, SciPy, statsmodels), SQL, PostgreSQL, Google Sheets</dd></div>
+      <div><dt>Statistics</dt><dd>Hypothesis testing (t-test, Mann-Whitney U, chi-square), correlation, confidence intervals, ARIMA forecasting</dd></div>
+      <div><dt>Visualisation</dt><dd>Tableau, Matplotlib, Seaborn</dd></div>
+      <div><dt>Data engineering</dt><dd>PySpark, Apache Airflow, MongoDB Atlas, Great Expectations, Selenium, BeautifulSoup</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience and education</h2></div>
+    <ol class="tl" reversed>
+      <li>
+        <span class="when">2026</span>
+        <div>
+          <h3>Comprehensive Data Analytics (CODA)</h3>
+          <p class="org">Hacktiv8 Indonesia</p>
+          <ul><li>Graduated with a final score of 86.81% (A).</li><li>Python, SQL, statistics, Tableau, PySpark, Airflow and MongoDB, applied in the projects above.</li></ul>
+        </div>
+      </li>
+      <li>
+        <span class="when">Oct 2023 – May 2026</span>
+        <div>
+          <h3>Head of Creative Team &amp; Custodian Staff</h3>
+          <p class="org">WOM Finance, East Java</p>
+          <ul>
+            <li>Used regional market trends to direct digital campaigns, winning 1st place for Jingle (2026) and 2nd place for Video (2024) in national company competitions.</li>
+            <li>Grew the regional Instagram account from 1.6K to 2.4K followers (+50%) with data-driven content for East Java, Bali and Nusa Tenggara.</li>
+            <li>Worked with head office, regional leaders, branch teams and Human Capital on recruitment, employee engagement and internal communication content.</li>
+            <li>Managed more than 100,000 vehicle ownership documents (BPKB) and the safe room, keeping records easy to retrieve and compliant.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <span class="when">Oct 2024 – now</span>
+        <div>
+          <h3>Founder &amp; Lead Content Creator</h3>
+          <p class="org">Amore Archives, Surabaya</p>
+          <ul><li>Run a wedding content studio and decide content and posting times from Instagram engagement data (reach, views, saves).</li><li>Reached 2,134 followers and 280K+ views in 30 days, with the top Reel at 116K views.</li></ul>
+        </div>
+      </li>
+      <li>
+        <span class="when">2019 – now</span>
+        <div>
+          <h3>Master of Ceremonies</h3>
+          <p class="org">Freelance, Surabaya</p>
+          <ul><li>Host corporate activations, weddings and private events. More at <a href="https://aldimc.com">aldimc.com</a>.</li></ul>
+        </div>
+      </li>
+      <li>
+        <span class="when">2018 – 2023</span>
+        <div>
+          <h3>Bachelor of Psychology</h3>
+          <p class="org">Universitas Airlangga, Surabaya</p>
+          <ul><li>Industrial and organizational psychology, GPA 3.52 / 4.00.</li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk about your people data.</h2>
+      <p>I'm looking for a people analytics, HR or data analyst role, remote or on-site in Surabaya. The fastest way to reach me is email or LinkedIn.</p>
+      <a class="btn" href="assets/Aldi-Zulkarnaen-Alamsyah-CV.pdf">Download my CV</a>
+    </div>
+    <ul class="links">
+      <li><a href="mailto:azulkarnaen4@gmail.com"><span>Email</span><span>azulkarnaen4@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/aldi-zulkarnaen/"><span>LinkedIn</span><span>in/aldi-zulkarnaen</span></a></li>
+      <li><a href="https://github.com/AldiZA"><span>GitHub</span><span>AldiZA</span></a></li>
+      <li><a href="https://public.tableau.com/app/profile/aldi.zulkarnaen"><span>Tableau Public</span><span>aldi.zulkarnaen</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Aldi Zulkarnaen Alamsyah</span>
+    <span>Surabaya, Indonesia</span>
+  </div>
+</footer>
+
+<script>
+{
+  const data=[[2021,48],[2022,67],[2023,401],[2024,2015],[2025,6757],[2026,15122]];
+  const max=Math.max(...data.map(d=>d[1]));
+  const fmt=n=>n.toLocaleString('en-US');
+  document.getElementById('growth').innerHTML=data.map(([y,v])=>`<li title="${y}: ${fmt(v)} MW"><span>${fmt(v)}</span><b style="height:${Math.max(v/max*100,1.2)}%"></b></li>`).join('');
+  document.getElementById('growth-yr').innerHTML=data.map(([y])=>`<span style="flex:1;text-align:center">${y}</span>`).join('');
+}
+{
+  // Figures from the Bank Marketing case study (UCI Bank Marketing, 41,176 calls after removing duplicates)
+  const groups={
+    all:[{k:'Everyone',v:11.27,l:'of everyone called said yes',n:'About 1 in 9 people said yes. Agents spent most of their calls on the people least likely to.'}],
+    age:[
+      {k:'65+',v:47.3,l:'of customers aged 65+ said yes',n:'Almost half said yes, yet customers 65+ and under 25 together got only 4.2% of all calls.'},
+      {k:'Under 25',v:24.0,l:'of customers under 25 said yes',n:'More than double the average, and still one of the least-called groups.'},
+      {k:'35 to 54',v:8.7,l:'of customers aged 35 to 54 said yes',n:'The weakest group received 53.9% of all calls. That is where the time went.'}],
+    job:[
+      {k:'Students',v:31.4,l:'of students said yes',n:'Students and retirees convert two to three times the average.'},
+      {k:'Retirees',v:25.3,l:'of retirees said yes',n:'Job matters, but only weakly on its own (Cramér’s V = 0.15), so it has to be read alongside other factors.'}],
+    channel:[
+      {k:'Mobile',v:14.7,l:'of mobile calls ended in a yes',n:'Mobile beats landline almost 3 to 1.'},
+      {k:'Landline',v:5.2,l:'of landline calls ended in a yes',n:'Landlines were still 36.5% of all contacts. My advice: call mobile numbers first.'}],
+    calls:[
+      {k:'1st call',v:13.0,l:'said yes on the first call',n:'The first call works best. Every extra call works less.'},
+      {k:'3rd call',v:10.8,l:'said yes on the third call',n:'Still close to the average, so three calls is a sensible cap.'},
+      {k:'4th to 5th',v:8.7,l:'said yes on the fourth or fifth call',n:'Customers called more than three times used 48% of all calls but brought in only 12% of deposits.'}]
+  };
+  const dots=document.getElementById('dots');
+  dots.innerHTML=Array.from({length:100},(_,i)=>`<i style="--n:${i}"></i>`).join('');
+  const cells=[...dots.children];
+  const pct=document.getElementById('pct'),lbl=document.getElementById('lbl'),note=document.getElementById('note'),chips=document.getElementById('chips');
+  function show(g){
+    const on=Math.round(g.v);
+    cells.forEach((c,i)=>c.classList.toggle('on',i<on));
+    pct.textContent=(g.v===11.27?'11.3':g.v.toFixed(1))+'%';
+    lbl.textContent=g.l; note.textContent=g.n;
+  }
+  function pick(dim){
+    document.querySelectorAll('.dims button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dim===dim));
+    const list=groups[dim];
+    chips.innerHTML=dim==='all'?'':list.map((g,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${g.k}</button>`).join('');
+    chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      show(list[+b.dataset.i]);
+    }));
+    show(list[0]);
+  }
+  document.querySelectorAll('.dims button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.dim)));
+  pick('all');
+}
+</script>
+</body>
+</html>

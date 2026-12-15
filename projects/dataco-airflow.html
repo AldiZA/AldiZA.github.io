@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataCo Supply Chain ETL with Airflow | Aldi Zulkarnaen Alamsyah</title>
+<meta name="description" content="An automated weekly pipeline that cleans 180,519 supply chain order records with PySpark, loads them into MongoDB Atlas and validates them with Great Expectations.">
+<meta property="og:title" content="DataCo Supply Chain ETL with Airflow | Aldi Zulkarnaen Alamsyah">
+<meta property="og:description" content="An automated weekly pipeline that cleans 180,519 supply chain order records with PySpark, loads them into MongoDB Atlas and validates them with Great Expectations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>AZ</i>Aldi Zulkarnaen</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#journey">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="btn sm solid" href="../assets/Aldi-Zulkarnaen-Alamsyah-CV.pdf">Download CV</a>
+  </div>
+</header>
+<main>
+<section class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>DataCo Supply Chain ETL with Airflow</h1>
+    <p class="lead">An analyst team needed clean sales and shipping data in MongoDB every Saturday morning to track late deliveries, profit per order and possible fraud. I replaced manual cleaning with a pipeline that runs on its own.</p>
+    <div class="cs-acts"><a class="btn sm solid" href="https://github.com/AldiZA/dataco-supply-chain-etl-airflow">View on GitHub</a></div>
+    <dl class="meta"><div><dt>My role</dt><dd>Solo project, acting as data engineer</dd></div><div><dt>Schedule</dt><dd>Every Saturday, 09:10 to 09:30 WIB</dd></div><div><dt>Data</dt><dd>DataCo Smart Supply Chain (Kaggle), 53 columns, 2015 to 2018</dd></div><div><dt>Program</dt><dd>Hacktiv8 CODA, Milestone 3</dd></div></dl>
+  </div>
+</section>
+<section class="cs-band" aria-label="Key numbers"><div class="wrap"><div><strong>180,519</strong><span>order items cleaned and loaded, none dropped</span></div><div><strong>53 → 38</strong><span>columns after removing empty, masked, duplicate and personal fields</span></div><div><strong>7 of 7</strong><span>data quality checks passed</span></div><div><strong>0</strong><span>missing values in the final collection</span></div></div></section>
+<article class="cs"><div class="wrap">
+
+<section>
+  <h2>Every cleaning step came from the EDA</h2>
+  <p>Before writing the pipeline I explored the raw file. Each problem below became a rule in <code>transform.py</code>.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Issue</th><th>Evidence</th><th>Fix</th></tr></thead><tbody><tr><td data-l="Issue">Empty columns</td><td data-l="Evidence">Product Description 100% null, Order Zipcode 86% null</td><td data-l="Fix">Drop</td></tr><tr><td data-l="Issue">Masked or constant</td><td data-l="Evidence">Email and Password all XXXXXXXXX, Product Status always 0</td><td data-l="Fix">Drop</td></tr><tr><td data-l="Issue">Duplicate columns</td><td data-l="Evidence">6 pairs with identical values</td><td data-l="Fix">Keep one of each</td></tr><tr><td data-l="Issue">Personal data</td><td data-l="Evidence">First name, last name, street</td><td data-l="Fix">Drop (data ethics)</td></tr><tr><td data-l="Issue">Shifted rows</td><td data-l="Evidence">3 rows with a zip code in Customer State</td><td data-l="Fix">Move values back</td></tr><tr><td data-l="Issue">Extra spaces</td><td data-l="Evidence">6 text columns, e.g. 'Smart watch '</td><td data-l="Fix">Trim</td></tr><tr><td data-l="Issue">Spanish country name</td><td data-l="Evidence">EE. UU.</td><td data-l="Fix">Replace with United States</td></tr><tr><td data-l="Issue">Dates as text</td><td data-l="Evidence">M/d/yyyy H:mm</td><td data-l="Fix">Convert to timestamp</td></tr><tr><td data-l="Issue">Float noise</td><td data-l="Evidence">314.6400146</td><td data-l="Fix">Round to 2 decimals</td></tr></tbody></table></div>
+  <p>I also added <code>shipping_delay_days</code> (actual minus scheduled shipping days) so analysts can measure delays directly.</p>
+</section>
+
+<section>
+  <h2>The pipeline</h2>
+  <ol class="steps">
+    <li><b>Extract</b>PySpark reads the raw Latin-1 CSV and saves a UTF-8 staging copy.</li>
+    <li><b>Transform</b>Applies the cleaning rules and writes the result as Parquet.</li>
+    <li><b>Load</b>Empties the collection, then inserts the clean data into MongoDB Atlas in batches of 10,000 documents.</li>
+  </ol>
+  <p>Each Airflow task runs in its own process, so a Spark DataFrame can't be passed from one task to the next. The staging CSV and Parquet files are the hand-off. The DAG runs every Saturday at 09:10, 09:20 and 09:30 WIB with one retry per task.</p>
+  <figure><img src="../assets/img/dataco-dag.jpg" alt="Airflow DAG run showing extract, transform and load tasks succeeding" loading="lazy"><figcaption>The DAG in Airflow: extract, transform and load.</figcaption></figure>
+  <figure><img src="../assets/img/dataco-mongo.jpg" alt="MongoDB Atlas collection with 180,519 documents" loading="lazy"><figcaption>All 180,519 documents in MongoDB Atlas, with dates stored as real Date values.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Checks tied to business rules</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Column</th><th>Business rule</th></tr></thead><tbody><tr><td data-l="Check">Values are unique</td><td data-l="Column">order_item_id</td><td data-l="Business rule">Sales aren't counted twice</td></tr><tr><td data-l="Check">Between 0 and 0.25</td><td data-l="Column">order_item_discount_rate</td><td data-l="Business rule">Maximum discount is 25%</td></tr><tr><td data-l="Check">Values in set</td><td data-l="Column">shipping_mode</td><td data-l="Business rule">Only the 4 official shipping services</td></tr><tr><td data-l="Check">Type is integer</td><td data-l="Column">order_item_quantity</td><td data-l="Business rule">Quantities can't be fractions</td></tr><tr><td data-l="Check">Matches ^[A-Z_]+$</td><td data-l="Column">order_status</td><td data-l="Business rule">Consistent status format for filtering</td></tr><tr><td data-l="Check">A ≥ B</td><td data-l="Column">sales vs order_item_total</td><td data-l="Business rule">Total after discount can't exceed sales</td></tr><tr><td data-l="Check">Length is exactly 2</td><td data-l="Column">customer_state</td><td data-l="Business rule">State codes are 2 letters, which also proves the shifted-row fix worked</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>What I'd do next</h2>
+  <ul>
+    <li>Run the checks inside the DAG so bad data stops before it reaches MongoDB.</li>
+    <li>Load only new or changed records instead of rebuilding the collection every week.</li>
+    <li>Build a dashboard on top of the collection for late deliveries, loss-making orders and fraud.</li>
+  </ul>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a href="../index.html#projects"><span>Back to</span>All projects</a>
+  <a href="bbca-arima.html" style="text-align:right"><span>Next project</span>BBCA Stock Price Forecast with ARIMA</a>
+</nav>
+</div></article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Aldi Zulkarnaen Alamsyah</span>
+    <span><a href="mailto:azulkarnaen4@gmail.com">azulkarnaen4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/aldi-zulkarnaen/">LinkedIn</a> &nbsp; <a href="https://github.com/AldiZA">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

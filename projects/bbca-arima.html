@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BBCA Stock Price Forecast with ARIMA | Aldi Zulkarnaen Alamsyah</title>
+<meta name="description" content="A one-day-ahead ARIMA forecast of Bank Central Asia&#x27;s closing price, and a look at why it missed the real close by Rp104.">
+<meta property="og:title" content="BBCA Stock Price Forecast with ARIMA | Aldi Zulkarnaen Alamsyah">
+<meta property="og:description" content="A one-day-ahead ARIMA forecast of Bank Central Asia&#x27;s closing price, and a look at why it missed the real close by Rp104.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>AZ</i>Aldi Zulkarnaen</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#journey">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="btn sm solid" href="../assets/Aldi-Zulkarnaen-Alamsyah-CV.pdf">Download CV</a>
+  </div>
+</header>
+<main>
+<section class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>BBCA Stock Price Forecast with ARIMA</h1>
+    <p class="lead">Can five years of daily prices predict tomorrow's close for Bank Central Asia (BBCA.JK)? I built an ARIMA model step by step, made one forecast, then compared it with what the market actually did.</p>
+    <div class="cs-acts"><a class="btn sm solid" href="https://github.com/AldiZA/bbca-stock-forecast-arima">View on GitHub</a></div>
+    <dl class="meta"><div><dt>My role</dt><dd>Solo project</dd></div><div><dt>Data</dt><dd>Yahoo Finance via yfinance, Oct 2021 to Oct 2026, 1,199 trading days</dd></div><div><dt>Forecast date</dt><dd>Monday, 12 October 2026</dd></div><div><dt>Program</dt><dd>Hacktiv8 CODA, Phase 1 challenge</dd></div></dl>
+  </div>
+</section>
+<section class="cs-band" aria-label="Key numbers"><div class="wrap"><div><strong>Rp6,053.91</strong><span>forecast close for 12 October 2026</span></div><div><strong>Rp5,950</strong><span>actual close that day</span></div><div><strong>1.75%</strong><span>forecast error (Rp103.91)</span></div><div><strong>±Rp117</strong><span>the model's own normal day-to-day noise</span></div></div></section>
+<article class="cs"><div class="wrap">
+
+<section>
+  <h2>Building the model</h2>
+  <ol class="steps">
+    <li><b>Make the series stationary</b>The raw close failed the Augmented Dickey-Fuller test (p = 0.508). After one round of differencing it passed (p = 0.000), so d = 1.</li>
+    <li><b>Read the ACF and PACF</b>Neither plot showed strong lags, which pointed to small p and q values, but not to an exact pair.</li>
+    <li><b>Compare candidates by AIC</b>I fitted every combination and kept the lowest AIC.</li>
+    <li><b>Check the residuals</b>Both coefficients were significant (p &lt; 0.001) and the Ljung-Box test (p = 0.77) showed no leftover autocorrelation.</li>
+  </ol>
+  <figure><img src="../assets/img/bbca-acf-pacf.png" alt="ACF and PACF plots of the differenced BBCA close" loading="lazy"><figcaption>ACF and PACF of the differenced series.</figcaption></figure>
+  <div class="scroll"><table class="stack"><thead><tr><th>Model</th><th class="n">AIC</th></tr></thead><tbody><tr><td data-l="Model">ARIMA(0,1,0)</td><td data-l="AIC" class="n">14,829.22</td></tr><tr><td data-l="Model">ARIMA(0,1,1)</td><td data-l="AIC" class="n">14,817.92</td></tr><tr><td data-l="Model">ARIMA(1,1,0)</td><td data-l="AIC" class="n">14,819.77</td></tr><tr class="win"><td data-l="Model">ARIMA(1,1,1)</td><td data-l="AIC" class="n">14,811.37</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Forecast against reality</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th></th><th class="n">Price</th></tr></thead><tbody><tr><td data-l="">Last close in training data (9 Oct 2026)</td><td data-l="Price" class="n">Rp6,050</td></tr><tr><td data-l="">Forecast for 12 Oct 2026</td><td data-l="Price" class="n">Rp6,053.91</td></tr><tr><td data-l="">Actual close on 12 Oct 2026</td><td data-l="Price" class="n">Rp5,950</td></tr><tr class="win"><td data-l="">Error</td><td data-l="Price" class="n">Rp103.91 (1.75%)</td></tr></tbody></table></div>
+  <h3>Why it missed</h3>
+  <ul>
+    <li><b>The model mostly carried the last price forward.</b> On a series close to a random walk, ARIMA(1,1,1) can estimate the level but not tomorrow's direction. BBCA fell about 1.65% that day.</li>
+    <li><b>The miss is within the model's expected range.</b> Normal daily noise is about ±Rp117, so a Rp104 error is an ordinary trading day, not a broken model.</li>
+    <li><b>The cause wasn't in the data.</b> A weaker IHSG, heavy foreign net selling and uncertainty before the November MSCI review were all reported around that time, and none of them are inputs to a model that only sees past prices.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What I'd change</h2>
+  <ul>
+    <li>Add outside factors such as IHSG, foreign net flows and the rupiah exchange rate, for example with ARIMAX.</li>
+    <li>Judge the model on many days with a rolling backtest instead of one forecast.</li>
+    <li>Try GARCH for the changing volatility (residuals weren't normal, heteroskedasticity H = 2.17).</li>
+  </ul>
+  <div class="note"><p>A week later, BBCA opened 6.86% lower as the IHSG fell more than 5%. Shocks like that are out of reach for a price-only model, which is a useful thing to know before trusting one. This project is not investment advice.</p></div>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a href="../index.html#projects"><span>Back to</span>All projects</a>
+  <a href="financial-market-pipeline.html" style="text-align:right"><span>Next project</span>Financial Market Data Pipeline</a>
+</nav>
+</div></article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Aldi Zulkarnaen Alamsyah</span>
+    <span><a href="mailto:azulkarnaen4@gmail.com">azulkarnaen4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/aldi-zulkarnaen/">LinkedIn</a> &nbsp; <a href="https://github.com/AldiZA">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

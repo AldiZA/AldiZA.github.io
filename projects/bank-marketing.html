@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank Marketing Campaign Analysis | Aldi Zulkarnaen Alamsyah</title>
+<meta name="description" content="Which customers should a bank&#x27;s telemarketing team call first, how, and how many times? Descriptive statistics, hypothesis tests and a Tableau dashboard on 41,176 calls.">
+<meta property="og:title" content="Bank Marketing Campaign Analysis | Aldi Zulkarnaen Alamsyah">
+<meta property="og:description" content="Which customers should a bank&#x27;s telemarketing team call first, how, and how many times? Descriptive statistics, hypothesis tests and a Tableau dashboard on 41,176 calls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>AZ</i>Aldi Zulkarnaen</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#journey">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="btn sm solid" href="../assets/Aldi-Zulkarnaen-Alamsyah-CV.pdf">Download CV</a>
+  </div>
+</header>
+<main>
+<section class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Bank Marketing Campaign Analysis</h1>
+    <p class="lead">Only about 1 in 9 customers contacted opened a term deposit. Agents spent most of their time on people unlikely to say yes. I looked for who to call first, which channel to use and when to stop.</p>
+    <div class="cs-acts"><a class="btn sm solid" href="https://github.com/AldiZA/bank-marketing-campaign-analysis">View on GitHub</a><a class="btn sm" href="https://public.tableau.com/app/profile/aldi.zulkarnaen/viz/DashboardBankMarketingCampaign/Visualisasi">Visualisation dashboard</a><a class="btn sm" href="https://public.tableau.com/app/profile/aldi.zulkarnaen/viz/DashboardBankMarketingCampaign/StatisticalAnalysis">Statistics dashboard</a></div>
+    <dl class="meta"><div><dt>My role</dt><dd>Solo project: cleaning, analysis, statistics, dashboard</dd></div><div><dt>Audience</dt><dd>Head of Marketing / Head of Telemarketing</dd></div><div><dt>Data</dt><dd>UCI Bank Marketing, 41,188 rows, 21 columns</dd></div><div><dt>Program</dt><dd>Hacktiv8 CODA, Milestone 2</dd></div></dl>
+  </div>
+</section>
+<section class="cs-band" aria-label="Key numbers"><div class="wrap"><div><strong>11.27%</strong><span>overall conversion rate (4,639 of 41,176 calls)</span></div><div><strong>47.3%</strong><span>conversion among customers aged 65+, who got only a sliver of the calls</span></div><div><strong>48%</strong><span>of calls went to customers called more than 3 times, for 12% of deposits</span></div><div><strong>14.7% vs 5.2%</strong><span>conversion on mobile phones versus landlines</span></div></div></section>
+<article class="cs"><div class="wrap">
+
+<section>
+  <h2>The goal</h2>
+  <p>Raise campaign conversion from 11.3% to 13% within six months by prioritising high-potential segments and changing how they are contacted. With 95% confidence the true current rate sits between 10.96% and 11.57%, so reaching 13% would be a real improvement, not noise.</p>
+  <h3>Preparing the data</h3>
+  <p>The dataset covers a Portuguese retail bank's campaigns from May 2008 to November 2010. I removed 12 duplicate rows. There were no nulls, but six columns use "unknown" for answers customers didn't give, so I kept those as their own category rather than dropping or guessing them. I added three helper columns for the analysis: a numeric target, age groups and call-count groups.</p>
+</section>
+
+<section>
+  <h2>What I found</h2>
+  <h3>The most-called groups convert the least</h3>
+  <p>Customers 65+ convert at 47.3% and under-25s at 24.0%, yet together they get only 4.2% of contacts. Ages 35 to 54 convert at about 8.7% but receive 53.9% of all calls. By job, students (31.4%) and retirees (25.3%) convert two to three times the average.</p>
+  <figure><img src="../assets/img/bank-age.png" alt="Bar chart of conversion rate by age group" loading="lazy"><figcaption>Conversion rate by age group.</figcaption></figure>
+  <h3>Every extra call works less</h3>
+  <p>Conversion falls from 13.0% on the first contact to 10.8% on the third and 8.7% on the fourth and fifth. Customers called more than three times used 48% of all calls but brought in only 12% of deposits.</p>
+  <figure><img src="../assets/img/bank-contacts.png" alt="Bar chart of conversion rate by number of contacts" loading="lazy"><figcaption>Conversion rate by number of contacts in the campaign.</figcaption></figure>
+  <h3>Mobile beats landline almost 3 to 1</h3>
+  <p>Mobile calls converted at 14.7% and landline calls at 5.2%, yet landlines still made up 36.5% of contacts.</p>
+  <figure><img src="../assets/img/bank-channel.png" alt="Bar chart of conversion rate by contact channel" loading="lazy"><figcaption>Conversion rate by contact channel.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Testing what looked true</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Test</th><th>Result</th></tr></thead><tbody><tr><td data-l="Question">Do calls that convert last longer?</td><td data-l="Test">Levene, Welch's t-test, Mann-Whitney U</td><td data-l="Result">Yes: 553 vs 221 seconds on average (t = 55.50, p &lt; 0.001). But duration is an outcome, not a cause, so it can't become a rule for agents.</td></tr><tr><td data-l="Question">Are older customers on the phone longer?</td><td data-l="Test">Pearson and Spearman correlation</td><td data-l="Result">No evidence: r = -0.0008 (p = 0.87).</td></tr><tr><td data-l="Question">Is job related to the decision?</td><td data-l="Test">Chi-square test of independence</td><td data-l="Result">Yes, but weakly: χ² = 961.74, p &lt; 0.001, Cramér's V = 0.15. Job should be combined with other factors.</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Recommendations</h2>
+  <ol class="steps">
+    <li><b>Prioritise the segments that say yes</b>Give students, younger customers, retirees and customers 65+ a bigger share of call quotas.</li>
+    <li><b>Cap calls at three per customer</b>After the third call, the chance of success drops sharply.</li>
+    <li><b>Call mobile numbers first</b>Move landline contacts to the back of the queue.</li>
+    <li><b>Pilot before rolling out</b>Apply the changes to part of the agent team, compare conversion monthly, then scale up if it works.</li>
+  </ol>
+  <div class="note"><p>The problem isn't too few calls. It's calls that miss the target, so the bank can raise conversion without calling more people.</p></div>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a href="../index.html#projects"><span>Back to</span>All projects</a>
+  <a href="dataco-airflow.html" style="text-align:right"><span>Next project</span>DataCo Supply Chain ETL with Airflow</a>
+</nav>
+</div></article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Aldi Zulkarnaen Alamsyah</span>
+    <span><a href="mailto:azulkarnaen4@gmail.com">azulkarnaen4@gmail.com</a> &nbsp; <a href="https://www.linkedin.com/in/aldi-zulkarnaen/">LinkedIn</a> &nbsp; <a href="https://github.com/AldiZA">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
